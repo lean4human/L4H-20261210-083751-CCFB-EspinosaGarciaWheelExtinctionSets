@@ -24,6 +24,30 @@
           "value": "该猜想提出了轮图上有限图元胞自动机的消灭集合随顶点数奇偶性变化的具体描述，其解决将检验适用于整类轮图的集合等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders 12 and 17 are included for their respective parities. The initial time is allowed, zero replacement is excluded, and the high tail starts at n minus one inclusive.",
+        "correspondence": {
+          "conclusion": "The entire extinction set is asserted to equal the singleton 3 or 4, as selected by parity, union the full replacement-parameter tail starting at n minus one.",
+          "correspondence": "The Lean conjunction formalizes both set equalities, and the order bounds ensure the natural-number tail is entirely positive. Iterating step for a natural number of steps gives exactly the state trajectory from the initial configuration.",
+          "definitions": "The wheel is the join of one hub and the rim cycle. States use three labels and initial states use the first two labels only. Extinction requires reaching the all-healthy fixed state under the synchronous update.",
+          "hypotheses": "The even case starts at order 12, while the odd case starts at order 17. Each wheel is finite, simple and connected. The initial state may be any assignment of zero and one and the replacement parameter is positive.",
+          "reviewer": "site-review-KQ0Te3WMCYTS6UViNVZS04ElbtE4bFT09ZWg0BN7LOI",
+          "scope": "The target is the full Conjecture 1. The paper states the first and eventual thresholds as consequences of the set equalities. The separate TrureTuring result refutes the conjunction using the even branch.",
+          "source_statement": "Conjecture 1 on page 14 asks for two universally quantified extinction-set equalities for wheel graphs. Section 2, equation (1) and the extinction-set paragraph give the dynamics and their quantifiers."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines the graph, update and extinction set directly. The adjacent-vertex decision instance supplies finite filtering. The reference solution uses the separately pinned TrureTuring declaration.",
+        "domains": "Fin n indexes the vertices, Fin 3 indexes the states, Fin 2 indexes admissible initial states, and Set Nat with a positive-membership condition describes the replacement-parameter sets.",
+        "evidence": {
+          "audit_sha256": "bb391686f5d60af8c36e6999483405f81e1f21e56aafeac341e1e18759e4baac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c390294fd7d04a807b31fdbbf341cb46b52b24508b37e0bcea0f73020912c86"
+        },
+        "nonvacuity": "Each parity domain contains its stated minimum and infinitely many larger orders. Every such wheel has an admissible all-healthy state and also initial states with infected vertices.",
+        "preparer": "site-publication-618115268ba0a80f79916c11b22d012b891c06fd",
+        "reviewer": "site-review-KQ0Te3WMCYTS6UViNVZS04ElbtE4bFT09ZWg0BN7LOI",
+        "source_sha256": "c6c2b4c6b606ef7fe8e093b8efb064a97602d6c3960f6ceb6d087c44d6387d86",
+        "target_digest": "4d0255efa148b1dec7431082f00ae3c02e33f4490a657c3e1992752902eea59f"
+      },
       "source": {
         "authors": [
           "Manuel A. Espinosa-García",
@@ -38,7 +62,7 @@
         "revision": "618115268ba0a80f79916c11b22d012b891c06fd",
         "sha256": "c6c2b4c6b606ef7fe8e093b8efb064a97602d6c3960f6ceb6d087c44d6387d86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d0255efa148b1dec7431082f00ae3c02e33f4490a657c3e1992752902eea59f"
     }
   }

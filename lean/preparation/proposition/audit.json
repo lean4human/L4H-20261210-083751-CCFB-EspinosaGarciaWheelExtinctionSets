@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The rim wraps from n minus one to 1. The adjacency of 0 and 1 is already a spoke and adds no distinct edge.",
+      "clause": "wheel-graph",
+      "conclusion": "The symmetric adjacency on Fin n is the join of the hub and the cycle, and the hub provides a path between all vertices.",
+      "definitions": "Removing equal endpoints makes the relation loopless. The hub clauses connect zero to all other vertices, and the consecutive and closing pairs form the rim cycle.",
+      "dependencies": "The adjacency is decided by the adjacent instance in Target.lean using finite endpoint equality and natural-number comparisons.",
+      "hypotheses": "Both parity branches restrict the order to at least 12, so the cycle has at least 11 vertices and every wheel meets the paper’s graph assumptions.",
+      "nonvacuity": "The boundary examples W12 and W17 each contain the hub and a nonempty rim cycle with distinct vertices.",
+      "quantifiers": "For each order in either branch, the vertex variables range over all of Fin n, once for each endpoint of a candidate edge.",
+      "scope_and_credit": "The paper fixes the wheel convention on page 14. The Lean labeling implements this graph up to relabeling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero replacement fails the membership guard, while an all-healthy initial assignment is allowed and has time-zero extinction.",
+      "clause": "state-domains",
+      "conclusion": "The iterate starts at the lifted initial function, so each admissible initial assignment is included in the extinction test.",
+      "definitions": "The admitted starting labels are represented by Fin 2. The castSucc map sends those labels to the same values in Fin 3, the state space for step.",
+      "dependencies": "The state types Fin 2 and Fin 3 and the value-preserving inclusion are the standard Mathlib representations used by the local step.",
+      "hypotheses": "Membership requires the replacement parameter to be positive. Later states may contain any of the three labels.",
+      "nonvacuity": "At every eligible order, constant-zero and constant-one initial states are both admissible and distinct.",
+      "quantifiers": "Each admissible initial state is an arbitrary function on all vertices. The existential time is bound inside this universal quantifier.",
+      "scope_and_credit": "The state labels and admissibility come from Section 2 of the paper, which attributes the underlying model to Mukwembi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty selection gives count zero, and the exclusion of loops prevents the focal vertex from contributing to its own count.",
+      "clause": "infected-neighbor-count",
+      "conclusion": "The resulting natural number is exactly the count used in the rules for healthy and dead vertices.",
+      "definitions": "The filter selects adjacent vertices whose current-state label equals 1, and its cardinality is the infected-neighbor count.",
+      "dependencies": "Finset.univ provides each finite vertex once, and the decidable adjacency and labels make the predicate filter well defined.",
+      "hypotheses": "The adjacency is the wheel relation and the current function takes values in Fin 3, as required by the update.",
+      "nonvacuity": "The wheel has spokes and rim edges, so an admissible state assigning label 1 to a neighbor can give a positive count.",
+      "quantifiers": "At each time and each vertex, the count ranges over every vertex of the same finite wheel.",
+      "scope_and_credit": "The count is the quantity d with indices t and I in Section 2. It is evaluated on the old state at each update.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A healthy vertex starts changing at count 1. A dead vertex with count exactly R takes label 1, while a count strictly below R gives label 0.",
+      "clause": "synchronous-update",
+      "conclusion": "Healthy vertices at count zero stay 0 and at positive count become 1. Dead vertices below R become 0 and at or above R become 1. Infected vertices become 2.",
+      "definitions": "The conditional treats an infected vertex first, a healthy vertex second, and a dead vertex in its final branch, exhausting Fin 3.",
+      "dependencies": "The update depends on the local infectedCount and uses only the input function f, which supplies the synchronous semantics of equation (1).",
+      "hypotheses": "The count is a natural number, so its nonzero values are at least one. For a dead vertex, the test R ≤ count is the replacement inequality.",
+      "nonvacuity": "The wheel has vertices and neighbors, and the three input labels each have a defined transition, including at the comparison boundaries.",
+      "quantifiers": "The same old state is used for all new values, and the function computes one new label for each vertex and time step.",
+      "scope_and_credit": "All five outcomes in the original equation (1) appear with the same current-state conditions and output labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The time-zero iterate is the initial state, so an initially all-healthy state qualifies immediately. The positive guard excludes R equal to zero.",
+      "clause": "extinction-set",
+      "conclusion": "At the witness time, equality of functions requires every vertex to have label zero. The update then preserves that state because all neighbor counts vanish.",
+      "definitions": "The source intersects extinction sets over initial states. Lean expresses that intersection by universal quantification and uses repeated step to reach a constant zero function.",
+      "dependencies": "The set and iterate use the local step with the wheel adjacency instance and define membership directly.",
+      "hypotheses": "The initial values are lifted from Fin 2, the same R is used in each iterate, and the order n and its wheel adjacency are fixed when testing membership.",
+      "nonvacuity": "The set of admissible states includes configurations with and without infection, and the time variable is a natural number starting at zero.",
+      "quantifiers": "The set comprises positive R such that for every admissible initial function there exists a natural time, with that time allowed to depend on the function.",
+      "scope_and_credit": "This is the graph-level set in Section 2, applied to W_n. The definition keeps the order of the source’s two time and initial-state quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order 12 is included, the tail includes n minus one, and n minus two is above the isolated value and excluded by the asserted equality.",
+      "clause": "even-wheel-equality",
+      "conclusion": "Set equality demands both inclusions, with every positive parameter outside the specified union excluded from the extinction set.",
+      "definitions": "The left side is the graph-level extinction set of the wheel. The right side is the singleton containing 3 union the inclusive natural-number tail.",
+      "dependencies": "The claim uses the wheel adjacency and extinction-set definitions in Target.lean. The positivity constraint on the tail follows from the order bound.",
+      "hypotheses": "The order is even and at least 12, as in the first clause of Conjecture 1. At these orders n minus one is at least 11.",
+      "nonvacuity": "Order 12 satisfies the hypotheses and gives a well-defined wheel, and the quantified range contains every even order above it.",
+      "quantifiers": "The first conjunct quantifies over every natural order and imposes evenness and the lower order bound before asserting equality.",
+      "scope_and_credit": "This is the paper’s even branch. The related statements for hiv and HIV are consequences of the asserted equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order 17 is included, the tail includes n minus one, and n minus two is above the isolated value and excluded by the asserted equality.",
+      "clause": "odd-wheel-equality",
+      "conclusion": "Set equality demands both inclusions and specifies all positive replacement parameters, including the exclusion of parameters between the singleton and the tail.",
+      "definitions": "The same wheel dynamics define the left side, and the right side is the singleton containing 4 union the inclusive natural-number tail.",
+      "dependencies": "The claim uses the same wheel and extinction definitions as the even branch. The lower order bound makes the explicit positivity of the tail redundant over Nat.",
+      "hypotheses": "The order is odd and at least 17, as in the second clause of Conjecture 1. At these orders n minus one is at least 16.",
+      "nonvacuity": "Order 17 satisfies the hypotheses and gives a well-defined wheel, and every odd order above it is also admissible.",
+      "quantifiers": "The second conjunct quantifies separately over every natural order and imposes oddness and its lower order bound before asserting equality.",
+      "scope_and_credit": "This is the paper’s odd branch. It is a separate conjunct within the target and has no formal resolution in the designated upstream declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c390294fd7d04a807b31fdbbf341cb46b52b24508b37e0bcea0f73020912c86",
+  "repository": "lean4human/L4H-20261210-083751-CCFB-EspinosaGarciaWheelExtinctionSets",
+  "reviewer_operation": "site-review-KQ0Te3WMCYTS6UViNVZS04ElbtE4bFT09ZWg0BN7LOI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 14 makes two full set-equality assertions, joined by “and”, with inclusive bounds 12 and 17 under the corresponding parity conditions. Both appear in the frozen README and in wishpool_target_prop. Section 2 supplies the arbitrary admissible initial functions, positive replacement parameter, synchronous transition and all-healthy extinction witness that define the extinction set in each branch. Section 2 defines hiv as the minimum and HIV as the start of the uninterrupted upper tail. The singleton is below n minus two in both ranges and n minus two is absent under the asserted equality, so the stated first values and eventual thresholds follow directly. Table 3 is described as experimental evidence for the relevant larger orders. The broader directions on page 15 are separately located.",
+  "source_digest": "c6c2b4c6b606ef7fe8e093b8efb064a97602d6c3960f6ceb6d087c44d6387d86",
+  "target_id": "proposition"
+}

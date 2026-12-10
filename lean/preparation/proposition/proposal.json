@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In $W_n$, vertex $0$ is adjacent to every other vertex, and vertices $1,\\ldots,n-1$ form a cycle.",
+      "id": "wheel-graph",
+      "lean_fragment": "def EspinosaGarciaWheel.wheelAdj (n : ℕ) (u v : Fin n) : Prop :=\n  u ≠ v ∧ (u.val = 0 ∨ v.val = 0 ∨ u.val + 1 = v.val ∨ v.val + 1 = u.val ∨\n    (u.val = 1 ∧ v.val = n - 1) ∨ (v.val = 1 ∧ u.val = n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a state is a function $f_t:V(W_n)\\to\\{0,1,2\\}$, with the three labels 0 (healthy), 1 (infected) and 2 (dead). Admissible initial states are all functions $f_0:V(W_n)\\to\\{0,1\\}$, regarded as states taking values in $\\{0,1,2\\}$. The replacement parameter $R$ is a positive integer.",
+      "id": "state-domains",
+      "lean_fragment": "def EspinosaGarciaWheel.extinctionSet (n : ℕ) (adj : Fin n → Fin n → Prop)\n    [DecidableRel adj] : Set ℕ :=\n  {R | 0 < R ∧ ∀ f₀ : Fin n → Fin 2,\n    ∃ t, (EspinosaGarciaWheel.step adj R)^[t] (fun v => (f₀ v).castSucc) = fun _ => 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$d_{t,I}(v)=|\\{u\\in N(v): f_t(u)=1\\}|$",
+      "id": "infected-neighbor-count",
+      "lean_fragment": "def EspinosaGarciaWheel.infectedCount {n : ℕ} (adj : Fin n → Fin n → Prop)\n    [DecidableRel adj] (f : Fin n → Fin 3) (v : Fin n) : ℕ :=\n  (Finset.univ.filter fun u => adj v u ∧ f u = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{t+1}(v)=\\begin{cases}0 & f_t(v)=0,\\ d_{t,I}(v)=0,\\\\0 & f_t(v)=2,\\ d_{t,I}(v)<R,\\\\1 & f_t(v)=0,\\ d_{t,I}(v)\\ge 1,\\\\1 & f_t(v)=2,\\ d_{t,I}(v)\\ge R,\\\\2 & f_t(v)=1.\\end{cases}$$",
+      "id": "synchronous-update",
+      "lean_fragment": "def EspinosaGarciaWheel.step {n : ℕ} (adj : Fin n → Fin n → Prop) [DecidableRel adj]\n    (R : ℕ) (f : Fin n → Fin 3) : Fin n → Fin 3 := fun v =>\n  if f v = 1 then 2\n  else if f v = 0 then (if EspinosaGarciaWheel.infectedCount adj f v = 0 then 0 else 1)\n  else (if R ≤ EspinosaGarciaWheel.infectedCount adj f v then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathcal E(W_n)=\\{R\\in\\mathbb Z_{>0}:\\forall f_0:V(W_n)\\to\\{0,1\\},\\ \\exists t\\in\\mathbb Z_{\\ge 0},\\ f_t=0_{W_n}\\}.$$",
+      "id": "extinction-set",
+      "lean_fragment": "def EspinosaGarciaWheel.extinctionSet (n : ℕ) (adj : Fin n → Fin n → Prop)\n    [DecidableRel adj] : Set ℕ :=\n  {R | 0 < R ∧ ∀ f₀ : Fin n → Fin 2,\n    ∃ t, (EspinosaGarciaWheel.step adj R)^[t] (fun v => (f₀ v).castSucc) = fun _ => 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathcal E(W_n)=\\{3\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\}$$\n\nfor every even integer $n\\ge 12$, and that",
+      "id": "even-wheel-equality",
+      "lean_fragment": "  (∀ n : ℕ, Even n → 12 ≤ n →\n    EspinosaGarciaWheel.extinctionSet n (EspinosaGarciaWheel.wheelAdj n) =\n      {3} ∪ {R | n - 1 ≤ R}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that\n\n$$\\mathcal E(W_n)=\\{4\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\}$$\n\nfor every odd integer $n\\ge 17$?",
+      "id": "odd-wheel-equality",
+      "lean_fragment": "  (∀ n : ℕ, Odd n → 17 ≤ n →\n    EspinosaGarciaWheel.extinctionSet n (EspinosaGarciaWheel.wheelAdj n) =\n      {4} ∪ {R | n - 1 ≤ R})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-618115268ba0a80f79916c11b22d012b891c06fd",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 1 proposes all members of the extinction set for each sufficiently large wheel, with isolated value 3 in the even case, isolated value 4 in the odd case, and the same tail condition in both cases.",
+      "credit": "Manuel A. Espinosa-García, Ana Paulina Figueroa, Julián A. Fresán-Figueroa, Gerardo L. Maldonado, and L. Ariadna Sánchez-Solís pose Conjecture 1 in arXiv:2608.00340v1. They credit the model to Mukwembi. The later formal refutation of the conjunction is credited to TrureTuring.",
+      "motivation": "The wheel graph gives a simple graph family on which to ask how a synchronous three-state automaton depends on the replacement parameter. A parameter can belong to the extinction set even when larger parameters fail to belong.",
+      "statement": "Let $W_n=K_1\\vee C_{n-1}$ be the wheel graph with $n$ vertices, and let $\\mathcal E(W_n)$ denote its extinction set for the synchronous graph cellular automaton specified below. Is it true that\n\n$$\\mathcal E(W_n)=\\{3\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\}$$\n\nfor every even integer $n\\ge 12$, and that\n\n$$\\mathcal E(W_n)=\\{4\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\}$$\n\nfor every odd integer $n\\ge 17$?",
+      "title": "Espinosa-García et al.'s Conjecture 1 on wheel-graph extinction sets"
+    },
+    "zh": {
+      "contribution": "猜想 1 提出两类充分大的轮图的完整消灭集合。偶数阶的孤立值为 3，奇数阶的孤立值为 4，两类集合都包含从顶点数减一开始的整个整数尾部。",
+      "credit": "Manuel A. Espinosa-García、Ana Paulina Figueroa、Julián A. Fresán-Figueroa、Gerardo L. Maldonado 和 L. Ariadna Sánchez-Solís 在 arXiv:2608.00340v1 提出猜想 1，并注明模型来自 Mukwembi。随后对合取命题的形式化否证来自 TrureTuring。",
+      "motivation": "轮图为研究同步三状态元胞自动机随置换参数变化的行为提供了具体图族。某个置换参数属于消灭集合时，更大的参数仍可能落在集合之外。",
+      "statement": "设 $W_n=K_1\\vee C_{n-1}$ 为具有 $n$ 个顶点的轮图，$\\mathcal E(W_n)$ 为下述同步图元胞自动机的消灭集合。是否对每个满足 $n\\ge 12$ 的偶整数 $n$ 都有\n\n$$\\mathcal E(W_n)=\\{3\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\},$$\n\n且对每个满足 $n\\ge 17$ 的奇整数 $n$ 都有\n\n$$\\mathcal E(W_n)=\\{4\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\}?$$",
+      "title": "Espinosa-García 等人的轮图消灭集合猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083751-CCFB-EspinosaGarciaWheelExtinctionSets",
+  "review_scope": {
+    "boundary_cases": "Orders 12 and 17 are included for their respective parities. The initial time is allowed, zero replacement is excluded, and the high tail starts at n minus one inclusive.",
+    "correspondence": {
+      "conclusion": "The entire extinction set is asserted to equal the singleton 3 or 4, as selected by parity, union the full replacement-parameter tail starting at n minus one.",
+      "correspondence": "The Lean conjunction formalizes both set equalities, and the order bounds ensure the natural-number tail is entirely positive. Iterating step for a natural number of steps gives exactly the state trajectory from the initial configuration.",
+      "definitions": "The wheel is the join of one hub and the rim cycle. States use three labels and initial states use the first two labels only. Extinction requires reaching the all-healthy fixed state under the synchronous update.",
+      "hypotheses": "The even case starts at order 12, while the odd case starts at order 17. Each wheel is finite, simple and connected. The initial state may be any assignment of zero and one and the replacement parameter is positive.",
+      "reviewer": "site-review-KQ0Te3WMCYTS6UViNVZS04ElbtE4bFT09ZWg0BN7LOI",
+      "scope": "The target is the full Conjecture 1. The paper states the first and eventual thresholds as consequences of the set equalities. The separate TrureTuring result refutes the conjunction using the even branch.",
+      "source_statement": "Conjecture 1 on page 14 asks for two universally quantified extinction-set equalities for wheel graphs. Section 2, equation (1) and the extinction-set paragraph give the dynamics and their quantifiers."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines the graph, update and extinction set directly. The adjacent-vertex decision instance supplies finite filtering. The reference solution uses the separately pinned TrureTuring declaration.",
+    "domains": "Fin n indexes the vertices, Fin 3 indexes the states, Fin 2 indexes admissible initial states, and Set Nat with a positive-membership condition describes the replacement-parameter sets.",
+    "nonvacuity": "Each parity domain contains its stated minimum and infinitely many larger orders. Every such wheel has an admissible all-healthy state and also initial states with infected vertices.",
+    "preparer": "site-publication-618115268ba0a80f79916c11b22d012b891c06fd",
+    "reviewer": "site-review-KQ0Te3WMCYTS6UViNVZS04ElbtE4bFT09ZWg0BN7LOI",
+    "source_sha256": "c6c2b4c6b606ef7fe8e093b8efb064a97602d6c3960f6ceb6d087c44d6387d86",
+    "target_digest": "4d0255efa148b1dec7431082f00ae3c02e33f4490a657c3e1992752902eea59f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manuel A. Espinosa-García",
+      "Ana Paulina Figueroa",
+      "Julián A. Fresán-Figueroa",
+      "Gerardo L. Maldonado",
+      "L. Ariadna Sánchez-Solís"
+    ],
+    "locator": "§4, Conjecture 1, p. 14 (both parity cases), and §2, p. 3, equation (1) and the definition of the extinction set.",
+    "path": "README.md",
+    "prior_credit": "The five authors pose Conjecture 1 in arXiv:2608.00340v1. TrureTuring’s fixed declaration D5.S3.Combinatorics.WheelHivExtinctionRefutation.result refutes the conjunction of its even and odd cases. The refutation uses an even wheel and establishes the negation of the full conjecture.",
+    "revision": "618115268ba0a80f79916c11b22d012b891c06fd",
+    "sha256": "c6c2b4c6b606ef7fe8e093b8efb064a97602d6c3960f6ceb6d087c44d6387d86"
+  },
+  "source_digest": "c6c2b4c6b606ef7fe8e093b8efb064a97602d6c3960f6ceb6d087c44d6387d86",
+  "sources": {
+    "README.md": {
+      "sha256": "c6c2b4c6b606ef7fe8e093b8efb064a97602d6c3960f6ceb6d087c44d6387d86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef EspinosaGarciaWheel.wheelAdj (n : ℕ) (u v : Fin n) : Prop :=\n  u ≠ v ∧ (u.val = 0 ∨ v.val = 0 ∨ u.val + 1 = v.val ∨ v.val + 1 = u.val ∨\n    (u.val = 1 ∧ v.val = n - 1) ∨ (v.val = 1 ∧ u.val = n - 1))\n\ninstance EspinosaGarciaWheel.instDecidableWheelAdj (n : ℕ) :\n    DecidableRel (EspinosaGarciaWheel.wheelAdj n) := fun u v => by\n  unfold EspinosaGarciaWheel.wheelAdj\n  infer_instance\n\ndef EspinosaGarciaWheel.infectedCount {n : ℕ} (adj : Fin n → Fin n → Prop)\n    [DecidableRel adj] (f : Fin n → Fin 3) (v : Fin n) : ℕ :=\n  (Finset.univ.filter fun u => adj v u ∧ f u = 1).card\n\ndef EspinosaGarciaWheel.step {n : ℕ} (adj : Fin n → Fin n → Prop) [DecidableRel adj]\n    (R : ℕ) (f : Fin n → Fin 3) : Fin n → Fin 3 := fun v =>\n  if f v = 1 then 2\n  else if f v = 0 then (if EspinosaGarciaWheel.infectedCount adj f v = 0 then 0 else 1)\n  else (if R ≤ EspinosaGarciaWheel.infectedCount adj f v then 1 else 0)\n\ndef EspinosaGarciaWheel.extinctionSet (n : ℕ) (adj : Fin n → Fin n → Prop)\n    [DecidableRel adj] : Set ℕ :=\n  {R | 0 < R ∧ ∀ f₀ : Fin n → Fin 2,\n    ∃ t, (EspinosaGarciaWheel.step adj R)^[t] (fun v => (f₀ v).castSucc) = fun _ => 0}\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, Even n → 12 ≤ n →\n    EspinosaGarciaWheel.extinctionSet n (EspinosaGarciaWheel.wheelAdj n) =\n      {3} ∪ {R | n - 1 ≤ R}) ∧\n  (∀ n : ℕ, Odd n → 17 ≤ n →\n    EspinosaGarciaWheel.extinctionSet n (EspinosaGarciaWheel.wheelAdj n) =\n      {4} ∪ {R | n - 1 ≤ R})\n",
+    "state": "preparing",
+    "target_digest": "4d0255efa148b1dec7431082f00ae3c02e33f4490a657c3e1992752902eea59f"
+  },
+  "target_id": "proposition"
+}
