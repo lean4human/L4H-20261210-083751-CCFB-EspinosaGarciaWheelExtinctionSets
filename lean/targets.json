@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083751-CCFB-EspinosaGarciaWheelExtinctionSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $W_n=K_1\\vee C_{n-1}$ be the wheel graph with $n$ vertices, and let $\\mathcal E(W_n)$ denote its extinction set for the synchronous graph cellular automaton specified below. Is it true that\n\n$$\\mathcal E(W_n)=\\{3\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\}$$\n\nfor every even integer $n\\ge 12$, and that\n\n$$\\mathcal E(W_n)=\\{4\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\}$$\n\nfor every odd integer $n\\ge 17$?",
+          "title": "Espinosa-García et al.'s Conjecture 1 on wheel-graph extinction sets",
+          "value": "The conjecture proposes a parity-dependent description of an extinction set for a finite graph cellular automaton on wheel graphs. Resolving it tests the proposed set equalities for the entire families of wheels."
+        },
+        "zh": {
+          "statement": "设 $W_n=K_1\\vee C_{n-1}$ 为具有 $n$ 个顶点的轮图，$\\mathcal E(W_n)$ 为下述同步图元胞自动机的消灭集合。是否对每个满足 $n\\ge 12$ 的偶整数 $n$ 都有\n\n$$\\mathcal E(W_n)=\\{3\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\},$$\n\n且对每个满足 $n\\ge 17$ 的奇整数 $n$ 都有\n\n$$\\mathcal E(W_n)=\\{4\\}\\cup\\{R\\in\\mathbb Z_{>0}:R\\ge n-1\\}?$$",
+          "title": "Espinosa-García 等人的轮图消灭集合猜想 1",
+          "value": "该猜想提出了轮图上有限图元胞自动机的消灭集合随顶点数奇偶性变化的具体描述，其解决将检验适用于整类轮图的集合等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manuel A. Espinosa-García",
+          "Ana Paulina Figueroa",
+          "Julián A. Fresán-Figueroa",
+          "Gerardo L. Maldonado",
+          "L. Ariadna Sánchez-Solís"
+        ],
+        "locator": "§4, Conjecture 1, p. 14 (both parity cases), and §2, p. 3, equation (1) and the definition of the extinction set.",
+        "path": "README.md",
+        "prior_credit": "The five authors pose Conjecture 1 in arXiv:2608.00340v1. TrureTuring’s fixed declaration D5.S3.Combinatorics.WheelHivExtinctionRefutation.result refutes the conjunction of its even and odd cases. The refutation uses an even wheel and establishes the negation of the full conjecture.",
+        "revision": "618115268ba0a80f79916c11b22d012b891c06fd",
+        "sha256": "c6c2b4c6b606ef7fe8e093b8efb064a97602d6c3960f6ceb6d087c44d6387d86"
+      },
+      "state": "preparing",
+      "target_digest": "4d0255efa148b1dec7431082f00ae3c02e33f4490a657c3e1992752902eea59f"
+    }
+  }
 }
